@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      name="description"
+      content="EcoTrace — Track, understand, and reduce your personal carbon footprint with smart insights and gamified goals."
+    />
+    <title>EcoTrace — Carbon Footprint Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ═══════════ ONBOARDING — Screen 1 ═══════════ -->
+      <div id="screen-onboarding-1" class="screen active onboarding-screen">
+        <div class="onb-container">
+          <div class="onb-illustration">
+            <div class="earth-emoji">🌍</div>
+            <div class="orbit-ring">
+              <span class="orbit-item" style="--i: 0">🌿</span>
+              <span class="orbit-item" style="--i: 1">🚲</span>
+              <span class="orbit-item" style="--i: 2">♻️</span>
+              <span class="orbit-item" style="--i: 3">🌱</span>
+            </div>
+          </div>
+          <h1 class="onb-title">EcoTrace</h1>
+          <p class="onb-subtitle">
+            Track your carbon footprint.<br />Make every choice count.
+          </p>
+          <div class="onb-stats">
+            <div class="onb-stat">
+              <div class="onb-stat-num">35B+</div>
+              <div class="onb-stat-label">Tonnes CO₂ yearly</div>
+            </div>
+            <div class="onb-stat-divider"></div>
+            <div class="onb-stat">
+              <div class="onb-stat-num">~13 kg</div>
+              <div class="onb-stat-label">Per person daily</div>
+            </div>
+          </div>
+          <button id="onb-next-1" class="btn btn-primary btn-lg btn-glow">
+            Get Started →
+          </button>
+          <div class="onb-dots">
+            <span class="dot active"></span><span class="dot"></span
+            ><span class="dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ONBOARDING — Screen 2 ═══════════ -->
+      <div id="screen-onboarding-2" class="screen onboarding-screen">
+        <div class="onb-container">
+          <div class="onb-header">
+            <button id="onb-back-2" class="btn-back">← Back</button>
+            <h2 class="onb-step-title">Quick Setup</h2>
+          </div>
+          <div class="onb-form">
+            <div class="form-group">
+              <label for="onb-name">Your Name</label>
+              <input
+                type="text"
+                id="onb-name"
+                placeholder="What should we call you?"
+                class="input"
+              />
+            </div>
+            <div class="form-group">
+              <label for="onb-region">Your Region</label>
+              <select id="onb-region" class="input">
+                <option value="global">🌍 Global Average</option>
+                <option value="us">🇺🇸 United States</option>
+                <option value="uk">🇬🇧 United Kingdom</option>
+                <option value="eu">🇪🇺 European Union</option>
+                <option value="india">🇮🇳 India</option>
+                <option value="china">🇨🇳 China</option>
+                <option value="australia">🇦🇺 Australia</option>
+                <option value="canada">🇨🇦 Canada</option>
+                <option value="japan">🇯🇵 Japan</option>
+                <option value="germany">🇩🇪 Germany</option>
+                <option value="france">🇫🇷 France</option>
+                <option value="brazil">🇧🇷 Brazil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Main Transport</label>
+              <div class="radio-grid">
+                <label class="radio-card"
+                  ><input
+                    type="radio"
+                    name="transport"
+                    value="car_petrol"
+                    checked
+                  /><span class="radio-icon">🚗</span><span>Car</span></label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="transport" value="bus" /><span
+                    class="radio-icon"
+                    >🚌</span
+                  ><span>Bus</span></label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="transport" value="train" /><span
+                    class="radio-icon"
+                    >🚆</span
+                  ><span>Train</span></label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="transport" value="bicycle" /><span
+                    class="radio-icon"
+                    >🚲</span
+                  ><span>Bike</span></label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Diet Preference</label>
+              <div class="radio-grid">
+                <label class="radio-card"
+                  ><input
+                    type="radio"
+                    name="diet"
+                    value="omnivore"
+                    checked
+                  /><span class="radio-icon">🍖</span
+                  ><span>Omnivore</span></label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="diet" value="vegetarian" /><span
+                    class="radio-icon"
+                    >🥬</span
+                  ><span>Vegetarian</span></label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="diet" value="vegan" /><span
+                    class="radio-icon"
+                    >🌱</span
+                  ><span>Vegan</span></label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="diet" value="flexitarian" /><span
+                    class="radio-icon"
+                    >🥗</span
+                  ><span>Flexitarian</span></label
+                >
+              </div>
+            </div>
+          </div>
+          <button id="onb-next-2" class="btn btn-primary btn-lg">
+            Continue →
+          </button>
+          <div class="onb-dots">
+            <span class="dot"></span><span class="dot active"></span
+            ><span class="dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ONBOARDING — Screen 3 ═══════════ -->
+      <div id="screen-onboarding-3" class="screen onboarding-screen">
+        <div class="onb-container">
+          <div class="onb-header">
+            <button id="onb-back-3" class="btn-back">← Back</button>
+            <h2 class="onb-step-title">Set Your Goal</h2>
+          </div>
+          <div class="goal-setup">
+            <div class="goal-visual">
+              <div class="goal-number" id="onb-goal-value">20%</div>
+              <div class="goal-label">Reduction Target</div>
+            </div>
+            <input
+              type="range"
+              id="onb-goal-slider"
+              min="5"
+              max="50"
+              value="20"
+              step="5"
+              class="goal-slider"
+              oninput="
+                document.getElementById('onb-goal-value').textContent =
+                  this.value + '%'
+              "
+            />
+            <div class="goal-range-labels">
+              <span>5%</span>
+              <span>Ambitious</span>
+              <span>50%</span>
+            </div>
+            <div class="goal-impact-card">
+              <div class="goal-impact-icon">🌳</div>
+              <div class="goal-impact-text">
+                A 20% reduction saves about <strong>~950 kg CO₂/year</strong> —
+                like planting 43 trees!
+              </div>
+            </div>
+          </div>
+          <button id="onb-finish" class="btn btn-primary btn-lg btn-glow">
+            Start Tracking! 🚀
+          </button>
+          <div class="onb-dots">
+            <span class="dot"></span><span class="dot"></span
+            ><span class="dot active"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ DASHBOARD ═══════════ -->
+      <div id="screen-dashboard" class="screen">
+        <header class="dash-header">
+          <div class="dash-header-top">
+            <div>
+              <h1 id="greeting" class="greeting">Good morning!</h1>
+              <p id="week-total" class="week-total-text">0 kg this week</p>
+            </div>
+            <div class="dash-header-right">
+              <canvas id="sparkline-week"></canvas>
+            </div>
+          </div>
+        </header>
+
+          <div class="dash-hero-card">
+            <div class="hero-top">
+              <div class="hero-label">Today's Footprint</div>
+              <div id="comparison-text" class="comparison-badge">—</div>
+            </div>
+            <div class="hero-number-row">
+              <span id="today-total" class="hero-number">0.0</span>
+              <span class="hero-unit">kg CO₂e</span>
+            </div>
+            <div class="hero-donut-row">
+              <canvas id="donut-today"></canvas>
+            </div>
+          </div>
+
+          <div class="dash-section">
+            <div class="section-header">
+              <h3>⚡ Quick Add</h3>
+            </div>
+            <div id="quick-add-grid" class="quick-add-grid"></div>
+          </div>
+
+          <div class="dash-section">
+            <div class="section-header">
+              <h3>📋 Today's Activities</h3>
+            </div>
+            <div id="today-timeline" class="today-timeline"></div>
+          </div>
+
+          <div class="dash-row">
+            <div class="dash-mini-card">
+              <div class="mini-card-icon">🔥</div>
+              <div class="mini-card-value" id="streak-count">0</div>
+              <div class="mini-card-label">Day Streak</div>
+            </div>
+            <div class="dash-mini-card">
+              <div class="mini-card-value" id="level-name">
+                🌱 Climate Aware
+              </div>
+              <div class="mini-card-value-sm" id="level-points">0 pts</div>
+            </div>
+          </div>
+
+          <div class="dash-section">
+            <div class="section-header">
+              <h3>💡 Tip for You</h3>
+            </div>
+            <div id="tip-card" class="tip-card"></div>
+          </div>
+      </div>
+
+
+      <!-- ═══════════ ADD ACTIVITY ═══════════ -->
+      <div id="screen-add-activity" class="screen">
+        <div class="screen-content">
+          <div class="add-header">
+            <button id="add-cancel" class="btn-back">← Cancel</button>
+            <h2>Log Activity</h2>
+          </div>
+          <form id="activity-form" class="add-form">
+            <div class="form-group">
+              <label>Category</label>
+              <div class="cat-grid">
+                <div class="cat-option" data-category="transportation">
+                  <span class="cat-icon">🚗</span>
+                  <span class="cat-label">Transport</span>
+                </div>
+                <div class="cat-option" data-category="food">
+                  <span class="cat-icon">🍽️</span>
+                  <span class="cat-label">Food</span>
+                </div>
+                <div class="cat-option" data-category="energy">
+                  <span class="cat-icon">⚡</span>
+                  <span class="cat-label">Energy</span>
+                </div>
+                <div class="cat-option" data-category="goods">
+                  <span class="cat-icon">🛍️</span>
+                  <span class="cat-label">Goods</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="type-select-group" class="form-group hidden">
+              <label for="activity-type">Activity Type</label>
+              <select id="activity-type" class="input" required>
+                <option value="">Select a type...</option>
+              </select>
+            </div>
+
+            <div id="activity-quantity-group" class="form-group hidden">
+              <label for="activity-quantity"
+                >Quantity <span id="quantity-unit" class="unit-label"></span
+              ></label>
+              <input
+                type="number"
+                id="activity-quantity"
+                class="input"
+                step="0.1"
+                min="0.1"
+                required
+                placeholder="Enter amount"
+              />
+            </div>
+
+            <div id="live-calc" class="live-calc hidden">
+              <div class="live-calc-label">Estimated Impact</div>
+              <div id="live-calc-value" class="live-calc-value">0 kg CO₂e</div>
+              <div id="live-calc-equiv" class="live-calc-equiv"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="activity-date">Date</label>
+              <input type="date" id="activity-date" class="input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="activity-desc">Description (optional)</label>
+              <input
+                type="text"
+                id="activity-desc"
+                class="input"
+                placeholder="e.g., Morning commute"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              Log Activity ✓
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ═══════════ ACTIVITY LOG ═══════════ -->
+      <div id="screen-activity-log" class="screen">
+        <div class="screen-content">
+          <h2 class="screen-title">Activity Log</h2>
+          <p id="log-total" class="log-total-text"></p>
+          <div id="log-filters" class="log-filters"></div>
+          <div id="activity-list" class="activity-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ INSIGHTS ═══════════ -->
+      <div id="screen-insights" class="screen">
+        <div class="screen-content">
+          <h2 class="screen-title">Insights</h2>
+
+          <div class="insight-section">
+            <h3 class="insight-section-title">📊 Monthly Breakdown</h3>
+            <div class="chart-container">
+              <canvas id="donut-month"></canvas>
+            </div>
+          </div>
+
+          <div class="insight-section">
+            <h3 class="insight-section-title">📈 Weekly Trends</h3>
+            <div class="chart-container">
+              <canvas id="bar-weekly"></canvas>
+            </div>
+          </div>
+
+          <div class="insight-row">
+            <div class="insight-section insight-section-sm">
+              <h3 class="insight-section-title">🎯 Goal Progress</h3>
+              <div class="goal-ring-wrap">
+                <canvas id="progress-goal"></canvas>
+                <div id="goal-progress-label" class="goal-ring-label"></div>
+              </div>
+            </div>
+            <div class="insight-section insight-section-sm">
+              <h3 class="insight-section-title">📉 vs Average</h3>
+              <div id="insight-comparison" class="insight-comparison"></div>
+            </div>
+          </div>
+
+          <div class="insight-section">
+            <h3 class="insight-section-title">🧠 Personalized Insights</h3>
+            <div id="insights-list" class="insights-list"></div>
+          </div>
+
+          <div class="insight-section eco-tip-section">
+            <h3 class="insight-section-title">🌿 Did You Know?</h3>
+            <div id="eco-tip" class="eco-tip"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
+      <div id="screen-achievements" class="screen">
+        <div class="screen-content">
+          <h2 class="screen-title">Achievements</h2>
+
+          <div class="ach-level-card">
+            <div id="ach-level" class="ach-level"></div>
+            <div class="level-progress">
+              <div class="level-progress-track">
+                <div id="level-progress-bar" class="level-progress-fill"></div>
+              </div>
+              <div id="level-progress-label" class="level-progress-label"></div>
+            </div>
+          </div>
+
+          <div id="ach-stats" class="ach-stats"></div>
+
+          <div class="ach-challenge-card">
+            <h3 class="ach-section-title">🏆 Weekly Challenge</h3>
+            <div id="weekly-challenge" class="weekly-challenge"></div>
+          </div>
+
+          <div class="ach-section">
+            <h3 class="ach-section-title">🏅 Badges</h3>
+            <div id="badge-grid" class="badge-grid-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ PROFILE ═══════════ -->
+      <div id="screen-profile" class="screen">
+        <div class="screen-content">
+          <div class="profile-header">
+            <div class="profile-avatar">🌿</div>
+            <h2 id="profile-name">User</h2>
+            <p id="profile-join-date" class="profile-meta">Joined today</p>
+          </div>
+
+          <div id="profile-stats" class="profile-stats"></div>
+
+          <div class="profile-section">
+            <h3>🌍 Impact Equivalents</h3>
+            <div id="profile-equivalents" class="equivalents-list"></div>
+          </div>
+
+          <div class="profile-section">
+            <h3>⚙️ Settings</h3>
+            <div class="form-group">
+              <label for="goal-slider"
+                >Reduction Goal <span id="goal-value-display">20%</span></label
+              >
+              <input
+                type="range"
+                id="goal-slider"
+                min="5"
+                max="50"
+                value="20"
+                step="5"
+                class="goal-slider"
+              />
+            </div>
+            <div class="form-group">
+              <label for="region-select">Region</label>
+              <select id="region-select" class="input">
+                <option value="global">🌍 Global</option>
+                <option value="us">🇺🇸 United States</option>
+                <option value="uk">🇬🇧 United Kingdom</option>
+                <option value="eu">🇪🇺 European Union</option>
+                <option value="india">🇮🇳 India</option>
+                <option value="china">🇨🇳 China</option>
+                <option value="australia">🇦🇺 Australia</option>
+                <option value="canada">🇨🇦 Canada</option>
+                <option value="japan">🇯🇵 Japan</option>
+                <option value="germany">🇩🇪 Germany</option>
+                <option value="france">🇫🇷 France</option>
+                <option value="brazil">🇧🇷 Brazil</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3>📦 Data</h3>
+            <div class="btn-row">
+              <button id="btn-seed-data" class="btn btn-outline">
+                Load Demo Data
+              </button>
+              <button id="btn-export" class="btn btn-outline">
+                Export Data
+              </button>
+            </div>
+            <button id="btn-reset-data" class="btn btn-danger btn-sm">
+              Reset All Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ FAB ═══════════ -->
+      <button id="fab-add" class="fab hidden" title="Add Activity">+</button>
+
+      <!-- ═══════════ BOTTOM NAV ═══════════ -->
+      <nav id="bottom-nav" class="bottom-nav hidden">
+        <div class="nav-item active" data-screen="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" data-screen="activity-log">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Log</span>
+        </div>
+        <div class="nav-spacer"></div>
+        <div class="nav-item" data-screen="insights">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Insights</span>
+        </div>
+        <div class="nav-item" data-screen="achievements">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">Awards</span>
+        </div>
+        <div class="nav-item" data-screen="profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </div>
+      </nav>
+    </div>
+
+    <script src="js/carbon-data.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/insights.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
